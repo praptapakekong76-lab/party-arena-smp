@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party Arena - Host Screen</title>
+  <link rel="stylesheet" href="/host/host.css" />
+</head>
+<body>
+  <!-- SCREEN 1: LOBBY -->
+  <section id="screen-lobby" class="screen active">
+    <header class="lobby-header">
+      <h1>PARTY ARENA</h1>
+      <p class="subtitle">Gunakan HP kamu sebagai stik kontroler tanpa instalasi!</p>
+    </header>
+
+    <div class="lobby-main">
+      <!-- Panel Kiri: QR Code & Room Code -->
+      <div class="join-card">
+        <div class="qr-wrapper">
+          <img id="qr-image" alt="Scan QR Code untuk bergabung" />
+          <div id="qr-loading" class="qr-loading">Membuat QR...</div>
+        </div>
+        <div class="room-info">
+          <span class="label">KODE RUANGAN</span>
+          <div id="room-code-display" class="room-code">----</div>
+          <p id="join-url-display" class="join-url">Menghubungkan ke server...</p>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Pilihan Game & Daftar Pemain -->
+      <div class="right-column">
+        <!-- Pemilih Mini-Game -->
+        <div class="game-selector-panel">
+          <div class="panel-header">
+            <h2>PILIH MINI-GAME SATUAN ATAU JALANKAN TURNAMEN</h2>
+          </div>
+          <div class="game-options">
+            <button type="button" class="game-card active" data-game="battle-royale">
+              <div class="game-card-title">👑 BATTLE ROYALE SMP (KLS 7–9)</div>
+              <div class="game-card-desc">30 siswa bersaing! Soal acak semua mapel, eliminasi tiap 3 soal!</div>
+            </button>
+            <button type="button" class="game-card" data-game="arena-bump">
+              <div class="game-card-title">⚡ ARENA BUMP</div>
+              <div class="game-card-desc">Kumpulkan koin & bintang emas sambil saling dorong!</div>
+            </button>
+            <button type="button" class="game-card" data-game="math-rush">
+              <div class="game-card-title">🧮 MATH RUSH (SMP)</div>
+              <div class="game-card-desc">Hitung cepat & lari ke zona jawaban matematika!</div>
+            </button>
+            <button type="button" class="game-card" data-game="chem-lab">
+              <div class="game-card-title">🧪 LAB KIMIA (IPA)</div>
+              <div class="game-card-desc">Tangkap atom H, O, C, Na, Cl untuk merakit senyawa!</div>
+            </button>
+            <button type="button" class="game-card" data-game="quiz-battle">
+              <div class="game-card-title">❓ CERDAS CERMAT SMP</div>
+              <div class="game-card-desc">Soal tampil di TV, pilih A/B/C/D secepat mungkin di HP!</div>
+            </button>
+            <button type="button" class="game-card" data-game="nusantara-quest">
+              <div class="game-card-title">🗺️ JELAJAH NUSANTARA (IPS)</div>
+              <div class="game-card-desc">Lari ke pulau & wilayah sejarah/geografi Indonesia yang tepat!</div>
+            </button>
+            <button type="button" class="game-card" data-game="word-scramble">
+              <div class="game-card-title">🔤 SUSUN KATA KILAT (BHS)</div>
+              <div class="game-card-desc">Rangkai huruf acak di HP sesuai petunjuk B. Indonesia & Inggris!</div>
+            </button>
+            <button type="button" class="game-card" data-game="binary-gate">
+              <div class="game-card-title">💻 GERBANG BINER (TIK)</div>
+              <div class="game-card-desc">Nyalakan sakelar bit 16-8-4-2-1 di HP agar cocok dengan target!</div>
+            </button>
+            <button type="button" class="game-card" data-game="food-chain">
+              <div class="game-card-title">🌿 RANTAI MAKANAN (IPA)</div>
+              <div class="game-card-desc">Tabrak organisme yang tepat untuk melengkapi ekosistem!</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Pemain (Kapasitas 30 Siswa) -->
+        <div class="players-panel">
+          <div class="panel-header">
+            <h2>PEMAIN BERGABUNG (<span id="player-count">0</span>/30)</h2>
+          </div>
+          <div id="player-list" class="player-grid">
+            <div class="empty-state">Menunggu pemain scan QR Code atau memasukkan kode...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="lobby-footer">
+      <button id="btn-start-game" class="btn-primary" disabled>
+        MENUNGGU PEMAIN (MIN. 1)
+      </button>
+      <button id="btn-start-tournament" class="btn-tournament" disabled>
+        🏆 MODE TURNAMEN (3 BABAK ACAK)
+      </button>
+    </footer>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE GAME -->
+  <section id="screen-game" class="screen">
+    <div class="game-hud">
+      <div class="hud-left-group">
+        <span id="hud-tournament-badge" class="tournament-pill" style="display: none;">BABAK 1/3</span>
+        <div id="hud-game-title" class="hud-title">BATTLE ROYALE SMP</div>
+      </div>
+      <div id="hud-scoreboard" class="hud-scoreboard"></div>
+      <div class="hud-timer">
+        <span class="timer-label">WAKTU</span>
+        <span id="hud-timer-value">60</span>
+      </div>
+    </div>
+    <div class="canvas-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: LEADERBOARD / INTERMISSION -->
+  <section id="screen-leaderboard" class="screen">
+    <div class="leaderboard-container">
+      <h1 id="lb-main-title" class="lb-title">HASIL PERTANDINGAN</h1>
+      <div id="podium-winner" class="winner-banner"></div>
+      <div id="next-round-banner" class="next-round-banner" style="display: none;"></div>
+      <div id="leaderboard-list" class="lb-list"></div>
+      <div id="lb-actions-bar" class="lb-actions">
+        <button id="btn-play-again" class="btn-primary">MAIN LAGI</button>
+        <button id="btn-back-lobby" class="btn-secondary">KEMBALI KE LOBBY</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/host/games/BattleRoyaleRenderer.js"></script>
+  <script src="/host/games/ArenaBumpRenderer.js"></script>
+  <script src="/host/games/MathRushRenderer.js"></script>
+  <script src="/host/games/ChemLabRenderer.js"></script>
+  <script src="/host/games/QuizBattleRenderer.js"></script>
+  <script src="/host/games/NusantaraQuestRenderer.js"></script>
+  <script src="/host/games/WordScrambleRenderer.js"></script>
+  <script src="/host/games/BinaryGateRenderer.js"></script>
+  <script src="/host/games/FoodChainRenderer.js"></script>
+  <script src="/host/host.js"></script>
+</body>
+</html>

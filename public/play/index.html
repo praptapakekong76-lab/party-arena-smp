@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Party Arena - Controller</title>
+  <link rel="stylesheet" href="/play/play.css" />
+</head>
+<body>
+  <!-- SCREEN 1: JOIN FORM -->
+  <section id="screen-join" class="screen active">
+    <div class="join-box">
+      <h1>PARTY ARENA</h1>
+      <p class="join-sub">Masukkan nama dan kode ruangan di layar TV</p>
+
+      <form id="join-form">
+        <div class="input-group">
+          <label for="input-room">KODE RUANGAN</label>
+          <input
+            type="text"
+            id="input-room"
+            maxlength="4"
+            placeholder="CONTOH: A7X9"
+            autocomplete="off"
+            autocapitalize="characters"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="input-name">NAMA KAMU</label>
+          <input
+            type="text"
+            id="input-name"
+            maxlength="12"
+            placeholder="Maks. 12 huruf"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div id="join-error-msg" class="error-msg"></div>
+
+        <button type="submit" id="btn-join" class="btn-join">GABUNG GAME</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: WAITING LOBBY -->
+  <section id="screen-waiting" class="screen">
+    <div class="status-card">
+      <div id="player-badge" class="avatar-circle">P</div>
+      <h2 id="waiting-player-name">Pemain</h2>
+      <div class="room-pill">ROOM: <span id="waiting-room-code">----</span></div>
+      <p class="waiting-text">Lihat layar utama (TV).<br />Menunggu Host memulai permainan...</p>
+      <div class="pulse-dot"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3A: ACTIVE VIRTUAL CONTROLLER (ANALOG + DASH) -->
+  <section id="screen-controller" class="screen">
+    <div class="controller-topbar">
+      <div class="ctrl-identity">
+        <span id="ctrl-color-dot" class="color-dot"></span>
+        <span id="ctrl-player-name">Pemain</span>
+      </div>
+      <div class="ctrl-hint">Analog Kiri • Dash Kanan</div>
+    </div>
+
+    <div class="controller-pad">
+      <div id="joystick-zone" class="pad-left">
+        <div id="joystick-base" class="joystick-base">
+          <div id="joystick-stick" class="joystick-stick"></div>
+        </div>
+      </div>
+
+      <div class="pad-right">
+        <button id="btn-dash" class="btn-dash" type="button">
+          <span>DASH</span>
+          <small>DORONG</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3B: QUIZ CONTROLLER (TOMBOL A / B / C / D) -->
+  <section id="screen-quiz-controller" class="screen">
+    <div class="controller-topbar">
+      <div class="ctrl-identity">
+        <span id="quiz-color-dot" class="color-dot"></span>
+        <span id="quiz-player-name">Pemain</span>
+      </div>
+      <div id="quiz-round-label" class="ctrl-hint">SOAL 1</div>
+    </div>
+
+    <div id="quiz-status-banner" class="quiz-status-banner">
+      Pilih jawaban yang benar di bawah ini!
+    </div>
+
+    <div class="quiz-options-grid">
+      <button type="button" class="quiz-btn opt-a" data-choice="0">
+        <span class="quiz-letter">A</span>
+        <span class="quiz-opt-text" id="quiz-opt-0">Pilihan A</span>
+      </button>
+      <button type="button" class="quiz-btn opt-b" data-choice="1">
+        <span class="quiz-letter">B</span>
+        <span class="quiz-opt-text" id="quiz-opt-1">Pilihan B</span>
+      </button>
+      <button type="button" class="quiz-btn opt-c" data-choice="2">
+        <span class="quiz-letter">C</span>
+        <span class="quiz-opt-text" id="quiz-opt-2">Pilihan C</span>
+      </button>
+      <button type="button" class="quiz-btn opt-d" data-choice="3">
+        <span class="quiz-letter">D</span>
+        <span class="quiz-opt-text" id="quiz-opt-3">Pilihan D</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3C: WORD SCRAMBLE CONTROLLER (SUSUN HURUF) -->
+  <section id="screen-word-controller" class="screen">
+    <div class="controller-topbar">
+      <div class="ctrl-identity">
+        <span id="word-color-dot" class="color-dot"></span>
+        <span id="word-player-name">Pemain</span>
+      </div>
+      <div id="word-solved-label" class="ctrl-hint">0 KATA</div>
+    </div>
+
+    <div class="word-clue-box">
+      <div id="word-lang-badge" class="word-lang-badge">BAHASA INDONESIA</div>
+      <p id="word-clue-text" class="word-clue-text">Memuat petunjuk kata...</p>
+    </div>
+
+    <div id="word-slots-container" class="word-slots-container"></div>
+
+    <div id="word-feedback-msg" class="word-feedback-msg"></div>
+
+    <div id="word-letters-grid" class="word-letters-grid"></div>
+
+    <div class="word-actions-bar">
+      <button type="button" id="btn-word-backspace" class="btn-word-action btn-backspace">⌫ HAPUS</button>
+      <button type="button" id="btn-word-clear" class="btn-word-action btn-clear">↺ ULANG</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3D: BINARY GATE CONTROLLER (5 SAKELAR BINER) -->
+  <section id="screen-binary-controller" class="screen">
+    <div class="controller-topbar">
+      <div class="ctrl-identity">
+        <span id="bin-color-dot" class="color-dot"></span>
+        <span id="bin-player-name">Pemain</span>
+      </div>
+      <div id="bin-solved-label" class="ctrl-hint">0 GERBANG</div>
+    </div>
+
+    <div class="bin-target-panel">
+      <div class="bin-target-card">
+        <span class="bin-label">TARGET DESIMAL</span>
+        <div id="bin-target-value" class="bin-number target">0</div>
+      </div>
+      <div class="bin-target-card">
+        <span class="bin-label">TOTAL KAMU</span>
+        <div id="bin-current-value" class="bin-number current">0</div>
+      </div>
+    </div>
+
+    <div id="bin-feedback-msg" class="word-feedback-msg"></div>
+
+    <div id="bin-switches-row" class="bin-switches-row"></div>
+
+    <p class="bin-helper-text">Ketuk sakelar di atas untuk mengubah bit antara 0 (OFF) dan 1 (ON)</p>
+  </section>
+
+  <!-- SCREEN 4: ROUND FINISHED / LEADERBOARD -->
+  <section id="screen-result" class="screen">
+    <div class="status-card">
+      <div id="result-rank" class="rank-badge">#1</div>
+      <h2 id="result-name">Pemain</h2>
+      <p id="result-score" class="final-score">0 POIN</p>
+      <p class="waiting-text">Menunggu Host memilih Main Lagi atau Kembali ke Lobby...</p>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/play/play.js"></script>
+</body>
+</html>
